@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cybersecurity News Scanner | Vidya Madana</title>
+  <meta name="description" content="Details about a cybersecurity news scanner project, including its features and technologies used.">
+
+  <style>
+
+    .project-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-link:hover {
+    text-decoration: none;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(54, 62, 44, 0.10);
+    }
+
+    .project-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    }
+
+    .project-link h3 {
+    color: #4c5641;
+    }
+
+    .project-link p {
+    color: var(--muted);
+    }
+
+
+    :root {
+      --background: #f7f6f0;
+      --surface: #fffefa;
+      --text: #30352a;
+      --muted: #707565;
+      --accent: #68745a;
+      --border: #dfe1d4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: min(100% - 40px, 850px);
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .back-link {
+      font-weight: 600;
+    }
+
+    main {
+      padding: 70px 0 90px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1, h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    h1 {
+      margin: 14px 0;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      letter-spacing: -0.04em;
+    }
+
+    h2 {
+      margin-top: 42px;
+      font-size: 1.8rem;
+    }
+
+    .intro {
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 24px 0 40px;
+    }
+
+    .tag {
+      padding: 3px 9px;
+      background: #e7e9de;
+      color: #566149;
+      font-size: 0.8rem;
+    }
+
+    .content {
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .content p, .content li {
+      color: var(--muted);
+    }
+
+    .back-bottom {
+      display: inline-block;
+      margin-top: 40px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 650px) {
+      main {
+        padding-top: 45px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <a class="back-link" href="../index.html">
+        &larr; Back to portfolio
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="eyebrow">Featured Project · Security & Automation</div>
+
+    <h1>Cybersecurity News Scanner</h1>
+
+    <p class="intro">
+      Improved and further developed on an automated, internal cybersecurity news scanner that has a threefold 
+      functionality to help the security team stay on top of emerging threats, delivered via Slack 
+      three times daily.
+    </p>
+
+    <div class="content">
+      <h2>Overview</h2>
+      <p>
+        This project is a multi-source security monitoring and triage platform. It continuously 
+        scans internal codebases, infrastructure, and external threat intelligence, then correlates 
+        the findings across those sources. It routes the results into the team's existing workflows 
+        (chat, ticketing, and documentation) and applies automated triage logic to reduce alert 
+        fatigue and close the gap between detection and resolution. The stack consists of Python, GitHub 
+        Actions, LLM-assisted analysis, and Atlassian (Jira and Confluence) API integration.
+      </p>
+
+      <h2>My role: Automation/Development Improvement</h2>
+      <p>
+        <b>Reducing alert noise without missing real threats</b> </p>
+
+        <p> 
+        I designed and specified a stateful alert-deduplication cache system for a vulnerability scanner that runs several times a day 
+        in CI. It stops identical findings from re-alerting every cycle. Genuine escalations always break through suppression: 
+        a severity increase, confirmation of an exploit, or a change in dependency version. The design balances cutting noise 
+        against the risk of silently missing a threat that is getting worse.</p>
+
+        <p><b>Relevance filtering</b></p>
+
+        <p>I scoped a CVE/package relevance-filtering layer that cross-references externally sourced vulnerability intelligence against 
+        an internal asset inventory, so only findings relevant to the organization drive action. Confirmed CVEs pass through 
+        regardless of inventory match, so incomplete or stale inventory data can’t cause false negatives. I also found and triaged 
+        real false-positive and false-negative cases in the matching logic, such as naive substring matching that produced irrelevant 
+        hits.</p>
+
+        <p><b>Reporting and ticketing</b></p>
+
+        <p><u>Confluence reporting:</u> I specified an integration that turns dense, multi-column scan output into a three-tier layout: 
+            a summary view, severity-coded status indicators, and expandable per-finding detail. This made the reports easier 
+            for analysts to scan without dropping any data. I designed the generated output 
+            (layout overflow, inconsistent width, and heading styling) to be visually consistent and easy to read.</p>
+        <p><u>Automated ticket creation:</u> I designed criteria-driven ticketing for findings that meet severity and exploitability 
+            thresholds (e.g., CVSS and EPSS scores). Tickets route dynamically to team-specific boards using existing 
+            service-catalog metadata and are assigned automatically to the most relevant contributor. This closes a gap where 
+            findings were acknowledged informally in chat but never became tracked, accountable work.</p>
+
+
+        <p><b>Extending to AI/LLM threats</b></p>
+
+        <p>I scoped an extension of the pipeline to cover AI-specific threat categories, such as prompt injection and model 
+        supply-chain compromise. Traditional CVE/CVSS-based scanning doesn’t address these. I grounded the design in MITRE ATLAS 
+        (an adversarial ML threat taxonomy) and the OWASP Top 10 for LLM Applications.</p>
+
+    </div>
+
+    <h2>Skills and keywords</h2>
+    <div class="tags">
+        <span class="tag">Python</span> 
+        <span class="tag">GitHub Actions</span>
+        <span class="tag">CI/CD</span>
+        <span class="tag">LLM-assisted analysis</span>
+        <span class="tag">Jira API</span>
+        <span class="tag">Confluence API</span>
+        <span class="tag">vulnerability management</span>
+        <span class="tag">alert deduplication</span>
+        <span class="tag">CVE/CVSS/EPSS</span>
+        <span class="tag">CISA KEV</span>
+        <span class="tag">threat intelligence correlation</span>
+        <span class="tag">security automation</span>
+        <span class="tag">state management</span>
+        <span class="tag">false-positive/false-negative analysis</span>
+        <span class="tag">automated ticketing and routing</span>
+        <span class="tag">MITRE ATLAS</span>
+        <span class="tag">OWASP LLM Top 10</span>
+        <span class="tag">NIST CSF 2.0</span>
+        <span class="tag">NIST AI RMF</span>
+        <span class="tag">CIS Controls v8</span>
+        <span class="tag">AI/LLM threat modeling</span>
+    </div>
+
+  </main>
+</body>
+</html>

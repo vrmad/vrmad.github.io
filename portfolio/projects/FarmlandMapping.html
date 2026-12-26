@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmland Soil and Vegetation Mapping Tool | Vidya Madana</title>
+  <meta name="description" content="A full-stack web application for outlining land on a satellite map and requesting soil and crop-health data for it.">
+
+  <style>
+
+    .project-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-link:hover {
+    text-decoration: none;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(54, 62, 44, 0.10);
+    }
+
+    .project-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    }
+
+    .project-link h3 {
+    color: #4c5641;
+    }
+
+    .project-link p {
+    color: var(--muted);
+    }
+
+
+    :root {
+      --background: #f7f6f0;
+      --surface: #fffefa;
+      --text: #30352a;
+      --muted: #707565;
+      --accent: #68745a;
+      --border: #dfe1d4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: min(100% - 40px, 850px);
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .back-link {
+      font-weight: 600;
+    }
+
+    main {
+      padding: 70px 0 90px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1, h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    h1 {
+      margin: 14px 0;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      letter-spacing: -0.04em;
+    }
+
+    h2 {
+      margin-top: 42px;
+      font-size: 1.8rem;
+    }
+
+    .intro {
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 24px 0 40px;
+    }
+
+    .tag {
+      padding: 3px 9px;
+      background: #e7e9de;
+      color: #566149;
+      font-size: 0.8rem;
+    }
+
+    .content {
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .content p, .content li {
+      color: var(--muted);
+    }
+
+    .back-bottom {
+      display: inline-block;
+      margin-top: 40px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 650px) {
+      main {
+        padding-top: 45px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <a class="back-link" href="../index.html">
+        &larr; Back to portfolio
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="eyebrow">Featured Project · Geospatial Data &amp; Web Development</div>
+
+    <h1>Farmland Soil and Vegetation Mapping Tool</h1>
+
+    <p class="intro">
+      Building a full-stack web application that lets users outline a piece of land on a satellite
+      map and request soil and crop-health data for it.
+    </p>
+
+    <div class="content">
+      <h2>Overview</h2>
+      <p>
+        This project is an interactive mapping tool for exploring land conditions. A user clicks points
+        on a satellite map to outline a field, and the application requests environmental data for that
+        exact area. This includes soil moisture, soil temperature at the surface and at 10 cm depth, and
+        30 days of vegetation history.
+      </p>
+      <p>
+        Vegetation health is measured with NDVI (Normalized Difference Vegetation Index), a standard
+        satellite-derived measure of how green and dense plant cover is. The goal is to make this data
+        accessible through a simple visual interface, without specialized mapping software.
+      </p>
+
+      <h2>My role: Full-Stack Developer</h2>
+      <p>
+        I designed and built the project independently, from the map interface to the backend service
+        that gathers the data.
+      </p>
+      <p>
+        <b>Interactive map:</b> Built with React, TypeScript, and the ArcGIS Maps SDK for JavaScript.
+        Users place points on satellite imagery, and the application turns them into a geographic
+        polygon and zooms to the selected area.
+      </p>
+      <p>
+        <b>Backend service:</b> A Node.js and Express API that sits between the map and AgroMonitoring,
+        a third-party agricultural data provider. It registers the user's polygon, then coordinates
+        requests for soil conditions, vegetation history, and satellite imagery, so the interface only
+        has to make one call.
+      </p>
+
+      <h2>Engineering Details</h2>
+      <p>
+        <b>Server-side API access:</b> requests to the data provider go through the backend, so the API
+        key is never sent to the user's browser.
+      </p>
+      <p>
+        <b>Validation and error handling:</b> the interface requires at least three points before
+        drawing a shape, and the backend rejects incomplete coordinates. The backend also checks for
+        malformed or missing provider data, and the interface shows a clear status message if a request
+        fails.
+      </p>
+      <p>
+        <b>Iterative development:</b> the map began as a fixed shape, progressed to typed coordinates,
+        and then became the current click-to-draw interface.
+      </p>
+
+      <h2>Current Focus</h2>
+      <p>I'm currently completing the vegetation features:</p>
+      <ul>
+        <li>Transforming the provider's NDVI data for an interactive time-series chart</li>
+        <li>Overlaying NDVI satellite imagery directly on the map</li>
+        <li>Allowing soil results to display even when satellite imagery is unavailable</li>
+      </ul>
+
+    </div>
+
+    <h2>Skills and keywords</h2>
+    <div class="tags">
+        <span class="tag">React</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">Express</span>
+        <span class="tag">ArcGIS Maps SDK for JavaScript</span>
+        <span class="tag">GIS</span>
+        <span class="tag">geospatial data</span>
+        <span class="tag">GeoJSON</span>
+        <span class="tag">remote sensing</span>
+        <span class="tag">NDVI</span>
+        <span class="tag">satellite imagery</span>
+        <span class="tag">REST API design</span>
+        <span class="tag">third-party API integration</span>
+        <span class="tag">data visualization</span>
+        <span class="tag">Recharts</span>
+        <span class="tag">full-stack development</span>
+        <span class="tag">Vite</span>
+        <span class="tag">Git</span>
+    </div>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise AI Chatbot | Vidya Madana</title>
+  <meta name="description" content="Details about an enterprise RAG chatbot, backend development, and AI security.">
+
+  <style>
+
+    .project-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-link:hover {
+    text-decoration: none;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(54, 62, 44, 0.10);
+    }
+
+    .project-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    }
+
+    .project-link h3 {
+    color: #4c5641;
+    }
+
+    .project-link p {
+    color: var(--muted);
+    }
+
+
+    :root {
+      --background: #f7f6f0;
+      --surface: #fffefa;
+      --text: #30352a;
+      --muted: #707565;
+      --accent: #68745a;
+      --border: #dfe1d4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: min(100% - 40px, 850px);
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .back-link {
+      font-weight: 600;
+    }
+
+    main {
+      padding: 70px 0 90px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1, h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    h1 {
+      margin: 14px 0;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      letter-spacing: -0.04em;
+    }
+
+    h2 {
+      margin-top: 42px;
+      font-size: 1.8rem;
+    }
+
+    .intro {
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 24px 0 40px;
+    }
+
+    .tag {
+      padding: 3px 9px;
+      background: #e7e9de;
+      color: #566149;
+      font-size: 0.8rem;
+    }
+
+    .content {
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .content p, .content li {
+      color: var(--muted);
+    }
+
+    .back-bottom {
+      display: inline-block;
+      margin-top: 40px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 650px) {
+      main {
+        padding-top: 45px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <a class="back-link" href="../index.html">
+        &larr; Back to portfolio
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="eyebrow">Featured Project · AI & Security</div>
+
+    <h1>Enterprise AI Chatbot</h1>
+
+    <p class="intro">
+      Developing backend functionality and security-focused
+      request handling for an internal Retrieval-Augmented
+      Generation (RAG) chatbot.
+    </p>
+
+    <div class="content">
+      <h2>Overview</h2>
+      <p>
+        This project was an internal AI assistant that lets non-technical stakeholders ask questions 
+        in plain language about operational data and get answers written by a large language model 
+        formatted in a user-friendly and readable response. The answers are grounded in live database 
+        queries rather than the model’s training data, an approach known as retrieval-augmented 
+        generation (RAG). The model reaches the data through the Model Context Protocol (MCP), which 
+        exposes a controlled, read-only set of database query tools instead of giving the model direct 
+        database access.
+      </p>
+
+      <h2>My role: Security Layer</h2>
+      <p>
+        I worked on the security layer between the user-facing application and the AI pipeline. I 
+        designed it as a lightweight reverse proxy layer, built as a fully separate service from the application 
+        codebase. It inspects every request before it reaches the model and every response before it 
+        reaches the user.
+
+      </p>
+      <p>
+        <b>Inbound checks:</b> rate limiting, payload size limits, strict schema validation, and detection of prompt injection (adversarial inputs meant to override the model’s intended behavior).
+      </p>
+      <p>
+        <b>Outbound checks:</b> model-generated responses are scanned for personally identifiable and health-related information using an open-source NLP library for sensitive-data detection. Custom pattern matching covers credentials and system identifiers. Anything sensitive is redacted before it reaches the user.
+      </p>
+
+      <b>Proxy Engineering</b>
+       <p>
+        <b>Fail-closed behavior:</b> if a security check fails unexpectedly because of a bug or dependency issue, the system blocks the request rather than letting it through unprotected. This prevents silent security degradation.
+       </p>
+       <p>
+        <b>Privacy-conscious audit logging:</b> logs record what was blocked, why, and when, so incidents can be investigated, without ever storing the sensitive data that triggered the block.
+       </p>
+
+      <h2>Current Focus</h2>
+      <p>
+        Currently, I'm extracting the work I did on the AI chatbot's proxy layer into a standalone tool.
+        I'm working to turn the proxy into a standalone, installable Python library that any team 
+        building an LLM-powered application could adopt, not just this RAG pipeline.
+        </p>
+
+        <p>This includes:</p>
+
+        <ul>
+          <li>Defining the boundary between core and extension modules</li>
+          <li>Enforcing layering rules with import-linter</li>
+          <li>Building a Pydantic-based configuration schema that validates inputs and fails closed</li>
+        </ul>
+      </p>
+
+    </div>
+
+    <h2>Skills and keywords</h2>
+    <div class="tags">
+              <span class="tag">FastAPI</span>
+              <span class="tag">Python</span>
+              <span class="tag">LLM security</span>
+              <span class="tag">prompt injection detection</span>
+              <span class="tag">PII/PHI redaction</span>
+              <span class="tag">Microsoft Presidio</span>
+              <span class="tag">data loss prevention</span>
+              <span class="tag">secure API design</span>
+              <span class="tag">rate limiting</span>
+              <span class="tag">fail-closed architecture</span>
+              <span class="tag">audit logging</span>
+              <span class="tag">MCP</span>
+              <span class="tag">RAG security</span>
+              <span class="tag">OWASP LLM Top 10</span>
+              <span class="tag">MITRE ATLAS</span>
+              <span class="tag">NIST AI RMF</span>
+              <span class="tag">CIS Controls</span>
+              <span class="tag">Docker</span>
+              <span class="tag">MongoDB</span>
+              <span class="tag">agile/sprint-based development</span>
+              <span class="tag">cross-functional collaboration</span>
+              <span class="tag">Pydantic</span>
+              <span class="tag">CI/CD</span>
+              <span class="tag">security architecture design</span>
+    </div>
+
+  </main>
+</body>
+</html>
